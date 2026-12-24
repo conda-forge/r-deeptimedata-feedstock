@@ -10,7 +10,6 @@ Package license: GPL-3.0-or-later
 Summary: Geologic pattern data from <https://ngmdb.usgs.gov/fgdc_gds/geolsymstd.php>.
 Access functions are provided in the accompanying package 'deeptime'.
 
-
 Development: https://github.com/willgearty/deeptimedata
 
 Documentation: https://williamgearty.com/deeptimedata/
