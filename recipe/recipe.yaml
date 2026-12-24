@@ -1,0 +1,46 @@
+schema_version: 1
+
+context:
+  version: "1.0.0"
+
+package:
+  name: r-deeptimedata
+  version: ${{ version }}
+
+source:
+  url:
+    - ${{ cran_mirror }}/src/contrib/deeptimedata_${{ version }}.tar.gz
+    - ${{ cran_mirror }}/src/contrib/Archive/deeptimedata/deeptimedata_${{ version }}.tar.gz
+  sha256: b9a0f78e7d0cc9e71678e7f3a852c71d59943bf472d8f055b79d9091916d37a6
+
+build:
+  number: 2
+  noarch: generic
+  script: ${{ R }} CMD INSTALL --build .
+
+requirements:
+  host:
+    - r-base
+  run:
+    - r-base
+
+tests:
+  - r:
+      libraries:
+        - deeptimedata
+
+about:
+  homepage: https://github.com/willgearty/deeptimedata
+  license: GPL-3.0-or-later
+  summary: |
+    Geologic pattern data from <https://ngmdb.usgs.gov/fgdc_gds/geolsymstd.php>.
+    Access functions are provided in the accompanying package 'deeptime'.
+  license_file:
+    - ${{ PREFIX }}/lib/R/share/licenses/GPL-3
+  repository: https://github.com/willgearty/deeptimedata
+  documentation: https://williamgearty.com/deeptimedata/
+
+extra:
+  recipe-maintainers:
+    - conda-forge/r
+    - willgearty
